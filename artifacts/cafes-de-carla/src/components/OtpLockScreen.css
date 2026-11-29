@@ -1,0 +1,422 @@
+/* OTP Animation — reproduce la paleta y el layout del video */
+.otp-screen {
+  --bg: #08080b;
+  --amber: #f5a623;
+  --green: #3ddc97;
+  --red: #ff6b6b;
+  --reel-h: 120px;
+
+  position: relative;
+  min-height: 100vh;
+  min-height: 100dvh;
+  margin: 0;
+  padding: 40px 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background-color: var(--bg);
+  background-image: radial-gradient(circle, rgba(255, 255, 255, 0.055) 1.2px, transparent 1.2px);
+  background-size: 26px 26px;
+  font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+.otp-screen *,
+.otp-screen *::before,
+.otp-screen *::after {
+  box-sizing: border-box;
+}
+
+.otp-screen__inner {
+  width: min(840px, 100%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* ---------- Cerradura ---------- */
+.otp-lock {
+  position: relative;
+  width: min(723px, 100%);
+  padding-top: 175px;
+}
+
+.otp-lock.is-shaking {
+  animation: lock-shake 0.5s cubic-bezier(0.36, 0.07, 0.19, 0.97);
+}
+
+.otp-lock__shackle {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 300px;
+  height: 187.5px;
+  margin-left: -150px;
+  z-index: 0;
+  transform-origin: 14% 97.5%;
+  transition: transform 0.75s cubic-bezier(0.2, 0.8, 0.25, 1.1);
+}
+
+.otp-lock__shackle svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.shackle-path {
+  fill: none;
+  stroke-width: 26;
+  stroke-linecap: round;
+  transition: opacity 0.4s ease;
+}
+
+.shackle-path--green {
+  opacity: 0;
+  filter: drop-shadow(0 0 11px rgba(61, 220, 151, 0.7));
+}
+
+.shackle-path--red {
+  opacity: 0;
+  filter: drop-shadow(0 0 10px rgba(255, 107, 107, 0.6));
+}
+
+.otp-screen.is-success .shackle-path--metal,
+.otp-screen.is-error .shackle-path--metal {
+  opacity: 0;
+}
+
+.otp-screen.is-success .shackle-path--green,
+.otp-screen.is-error .shackle-path--red {
+  opacity: 1;
+}
+
+.otp-screen.is-success .otp-lock__shackle {
+  transform: rotate(-24deg);
+}
+
+.otp-lock__body {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  min-height: 285px;
+  padding: 50px 34px 42px;
+  border: 1px solid #292b3b;
+  border-radius: 24px;
+  background: linear-gradient(180deg, #1e1f2c 0%, #171826 100%);
+  box-shadow:
+    0 18px 60px rgba(0, 0, 0, 0.55),
+    inset 0 1px 0 rgba(255, 255, 255, 0.035);
+  transition: border-color 0.35s ease, box-shadow 0.35s ease;
+}
+
+.screw {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #3b3d50, #252737 70%);
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.6), 0 1px 0 rgba(255, 255, 255, 0.04);
+}
+
+.screw--tl { top: 26px; left: 26px; }
+.screw--tr { top: 26px; right: 26px; }
+.screw--bl { bottom: 24px; left: 26px; }
+.screw--br { bottom: 24px; right: 26px; }
+
+.otp-reels {
+  display: flex;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.reel {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 0;
+}
+
+.reel__window {
+  position: relative;
+  width: 100%;
+  height: var(--reel-h);
+  overflow: hidden;
+  border: 1px solid #282a3a;
+  border-radius: 14px;
+  background: radial-gradient(ellipse at 50% 45%, #0e1019 0%, #040407 78%);
+  box-shadow: inset 0 8px 18px rgba(0, 0, 0, 0.85), inset 0 -2px 10px rgba(0, 0, 0, 0.5);
+  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.reel__strip {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.reel__strip span {
+  height: var(--reel-h);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #ffffff;
+  font-family: Inter, -apple-system, "Segoe UI", sans-serif;
+  font-size: 52px;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.reel__strip.is-spinning {
+  animation: reel-spin 0.62s cubic-bezier(0.18, 0.78, 0.22, 1) both;
+}
+
+.reel__shade {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0.45), transparent 22%, transparent 78%, rgba(0, 0, 0, 0.5));
+}
+
+.reel__bar {
+  position: absolute;
+  left: 50%;
+  bottom: 12px;
+  z-index: 3;
+  width: 34px;
+  height: 4px;
+  border-radius: 3px;
+  background: var(--amber);
+  box-shadow: 0 0 12px rgba(245, 166, 35, 0.85);
+  transform: translateX(-50%);
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+.reel.is-active .reel__bar {
+  opacity: 1;
+}
+
+.reel.is-active .reel__window {
+  border-color: var(--amber);
+  box-shadow:
+    0 0 0 1px rgba(245, 166, 35, 0.3),
+    0 0 22px rgba(245, 166, 35, 0.34),
+    inset 0 8px 18px rgba(0, 0, 0, 0.85);
+}
+
+.reel.is-filled .reel__window {
+  border-color: rgba(255, 255, 255, 0.45);
+}
+
+.reel__dot {
+  width: 8px;
+  height: 8px;
+  margin-top: 20px;
+  border-radius: 50%;
+  background: #2c2e3c;
+  transition: background 0.25s ease, box-shadow 0.25s ease;
+}
+
+.reel.is-lit .reel__dot {
+  background: var(--amber);
+  box-shadow: 0 0 12px rgba(245, 166, 35, 0.9);
+}
+
+.otp-lock__label {
+  margin: 18px 0 0;
+  color: #696b7d;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: 3.2px;
+  text-align: center;
+  text-transform: uppercase;
+  transition: color 0.3s ease;
+}
+
+/* Estado de error */
+.otp-screen.is-error .otp-lock__body {
+  border-color: rgba(255, 107, 107, 0.55);
+  box-shadow: 0 0 40px rgba(255, 107, 107, 0.22), inset 0 0 60px rgba(255, 107, 107, 0.05);
+}
+
+.otp-screen.is-error .reel__window {
+  border-color: rgba(255, 107, 107, 0.8);
+  box-shadow: 0 0 18px rgba(255, 107, 107, 0.35), inset 0 8px 18px rgba(0, 0, 0, 0.8);
+}
+
+.otp-screen.is-error .reel__strip span {
+  color: #ff9494;
+  text-shadow: 0 0 12px rgba(255, 107, 107, 0.4);
+}
+
+.otp-screen.is-error .reel__dot {
+  background: var(--red);
+  box-shadow: 0 0 12px rgba(255, 107, 107, 0.85);
+}
+
+/* Estado de éxito */
+.otp-screen.is-success .otp-lock__body {
+  border-color: rgba(61, 220, 151, 0.65);
+  box-shadow: 0 0 46px rgba(61, 220, 151, 0.28), inset 0 0 60px rgba(61, 220, 151, 0.09);
+}
+
+.otp-screen.is-success .reel__window {
+  border-color: rgba(61, 220, 151, 0.75);
+  box-shadow: 0 0 16px rgba(61, 220, 151, 0.35), inset 0 8px 18px rgba(0, 0, 0, 0.8);
+}
+
+.otp-screen.is-success .reel__strip span {
+  color: var(--green);
+  text-shadow: 0 0 16px rgba(61, 220, 151, 0.6);
+}
+
+.otp-screen.is-success .reel__dot {
+  background: var(--green);
+  box-shadow: 0 0 14px rgba(61, 220, 151, 0.9);
+}
+
+.otp-screen.is-success .otp-lock__label {
+  color: var(--green);
+  letter-spacing: 4px;
+  text-shadow: 0 0 14px rgba(61, 220, 151, 0.5);
+}
+
+/* Destello de éxito */
+.burst {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  pointer-events: none;
+  overflow: hidden;
+  border-radius: 24px;
+}
+
+.burst__ring {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 290px;
+  height: 290px;
+  margin: -145px 0 0 -145px;
+  border: 1.5px solid rgba(61, 220, 151, 0.6);
+  border-radius: 50%;
+  animation: burst-ring 0.9s ease-out both;
+}
+
+.burst__ray {
+  position: absolute;
+  width: 2px;
+  height: 74px;
+  background: linear-gradient(180deg, rgba(61, 220, 151, 0.85), transparent);
+  box-shadow: 0 0 10px rgba(61, 220, 151, 0.55);
+  transform-origin: bottom center;
+  animation: burst-ray 0.65s ease-out both;
+}
+
+.burst__ray--tl { top: 34px; left: 62px; transform: rotate(38deg); }
+.burst__ray--tr { top: 34px; right: 62px; transform: rotate(-38deg); }
+.burst__ray--bl { bottom: 28px; left: 62px; transform: rotate(142deg); }
+.burst__ray--br { bottom: 28px; right: 62px; transform: rotate(-142deg); }
+
+.burst__particle {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: var(--green);
+  box-shadow: 0 0 8px rgba(61, 220, 151, 0.9);
+  animation: burst-particle 0.8s ease-out both;
+}
+
+.otp-hidden-input {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* ---------- Animaciones ---------- */
+@keyframes reel-spin {
+  0% { transform: translateY(0); filter: blur(0); }
+  45% { filter: blur(3px); }
+  80% { filter: blur(2px); }
+  100% { transform: translateY(var(--shift)); filter: blur(0); }
+}
+
+@keyframes lock-shake {
+  10%, 90% { transform: translateX(-3px); }
+  20%, 80% { transform: translateX(6px); }
+  30%, 50%, 70% { transform: translateX(-9px); }
+  40%, 60% { transform: translateX(9px); }
+}
+
+@keyframes cursor-blink {
+  0%, 55% { opacity: 1; }
+  56%, 100% { opacity: 0; }
+}
+
+@keyframes burst-ring {
+  0% { transform: scale(0.45); opacity: 0.95; }
+  100% { transform: scale(1.45); opacity: 0.32; }
+}
+
+@keyframes burst-ray {
+  0% { transform: scaleY(0) rotate(var(--r, 0deg)); opacity: 0; }
+  35% { opacity: 1; }
+  100% { transform: scaleY(1) rotate(var(--r, 0deg)); opacity: 0.85; }
+}
+
+@keyframes burst-particle {
+  0% { transform: translate(0, 0) scale(0); opacity: 0; }
+  30% { opacity: 1; }
+  100% { transform: translate(var(--tx), var(--ty)) scale(1); opacity: 0.9; }
+}
+
+/* Las clases de rayos ya fijan su rotación; la animación sólo escala. */
+.burst__ray--tl { --r: 38deg; }
+.burst__ray--tr { --r: -38deg; }
+.burst__ray--bl { --r: 142deg; }
+.burst__ray--br { --r: -142deg; }
+
+@media (max-width: 560px) {
+  .otp-screen {
+    padding: 30px 14px;
+    background-size: 22px 22px;
+    --reel-h: 92px;
+  }
+
+  .otp-lock {
+    padding-top: 138px;
+  }
+
+  .otp-lock__shackle {
+    width: 240px;
+    height: 150px;
+    margin-left: -120px;
+  }
+
+  .otp-lock__body {
+    min-height: 0;
+    padding: 40px 20px 34px;
+    border-radius: 20px;
+  }
+
+  .otp-reels { gap: 10px; }
+  .reel__strip span { font-size: 38px; }
+  .reel__dot { margin-top: 16px; }
+  .otp-lock__label { font-size: 11px; letter-spacing: 2px; }
+
+}

@@ -3,30 +3,23 @@ import { useLocation } from 'wouter';
 import { LockKeyhole, Mail } from 'lucide-react';
 import { useAuth } from '@/context/AuthContext';
 import { useLanguage } from '@/context/LanguageContext';
+import { supabase } from '@/lib/supabaseClient';
+import OtpLockScreen from '@/components/OtpLockScreen';
 
 export default function Login() {
   const [, navigate] = useLocation();
   const { signInWithPassword } = useAuth();
+  const { t } = useLanguage();
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [error, setError] = useState('');
   const [submitting, setSubmitting] = useState(false);
-  const { t } = useLanguage();
+  const [showOtp, setShowOtp] = useState(false);
+  const [otpEmail, setOtpEmail] = useState('');
 
-  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault();
-    setError('');
-    setSubmitting(true);
-
-    const { user, error: signInError } = await signInWithPassword(email.trim(), password);
-    setSubmitting(false);
-
-    if (signInError) {
-      setError(signInError.message || 'No se pudo iniciar sesión. Revisa tus credenciales.');
-      return;
-    }
-
-    const role = user?.app_metadata?.role;
+  async function handleFinalRedirect() {
+    const { data } = await supabase.auth.getUser();
+    const role = data.user?.app_metadata?.role;
     if (role === 'admin') {
       navigate('/admin');
     } else if (role === 'cocina') {
@@ -34,6 +27,40 @@ export default function Login() {
     } else {
       navigate('/');
     }
+  }
+
+  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    setError('');
+    setSubmitting(true);
+
+    const cleanEmail = email.trim();
+    const { user, error: signInError } = await signInWithPassword(cleanEmail, password);
+
+    if (signInError || !user) {
+      setSubmitting(false);
+      setError(signInError?.message || 'No se pudo iniciar sesión. Revisa tus credenciales.');
+      return;
+    }
+
+    const { error: otpError } = await supabase.auth.signInWithOtp({
+      email: cleanEmail,
+      options: { shouldCreateUser: false },
+    });
+
+    setSubmitting(false);
+
+    if (otpError) {
+      setError(otpError.message || 'No se pudo enviar el código de verificación.');
+      return;
+    }
+
+    setOtpEmail(cleanEmail);
+    setShowOtp(true);
+  }
+
+  if (showOtp) {
+    return <OtpLockScreen email={otpEmail} onUnlocked={handleFinalRedirect} />;
   }
 
   return (
