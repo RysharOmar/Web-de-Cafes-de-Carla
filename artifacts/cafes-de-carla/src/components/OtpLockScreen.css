@@ -30,7 +30,7 @@
 }
 
 .otp-screen__inner {
-  width: min(840px, 100%);
+  width: min(1060px, 100%);
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -39,8 +39,8 @@
 /* ---------- Cerradura ---------- */
 .otp-lock {
   position: relative;
-  width: min(723px, 100%);
-  padding-top: 175px;
+  width: min(946px, 100%);
+  padding-top: 237px;
 }
 
 .otp-lock.is-shaking {
@@ -51,9 +51,9 @@
   position: absolute;
   top: 0;
   left: 50%;
-  width: 300px;
-  height: 187.5px;
-  margin-left: -150px;
+  width: 400px;
+  height: 250px;
+  margin-left: -200px;
   z-index: 0;
   transform-origin: 14% 97.5%;
   transition: transform 0.75s cubic-bezier(0.2, 0.8, 0.25, 1.1);
@@ -399,13 +399,13 @@
   }
 
   .otp-lock {
-    padding-top: 138px;
+    padding-top: 187px;
   }
 
   .otp-lock__shackle {
-    width: 240px;
-    height: 150px;
-    margin-left: -120px;
+    width: 320px;
+    height: 200px;
+    margin-left: -160px;
   }
 
   .otp-lock__body {

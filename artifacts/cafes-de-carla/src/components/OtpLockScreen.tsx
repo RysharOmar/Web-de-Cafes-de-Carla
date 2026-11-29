@@ -30,7 +30,7 @@ const randomDigit = () => String(Math.floor(Math.random() * 10));
 
 export default function OtpLockScreen({ email, onUnlocked }: OtpLockScreenProps) {
   const [reels, setReels] = useState<ReelState[]>(() =>
-    [0, 1, 2, 3, 4, 5].map(() => ({ strip: ["0"], shift: "0%", spin: 0 })),
+    [0, 1, 2, 3, 4, 5, 6, 7].map(() => ({ strip: ["0"], shift: "0%", spin: 0 })),
   );
   const [code, setCode] = useState("");
   const [phase, setPhase] = useState<Phase>("idle");
@@ -53,7 +53,7 @@ export default function OtpLockScreen({ email, onUnlocked }: OtpLockScreenProps)
 
   const applyCode = useCallback((next: string) => {
     const prev = codeRef.current;
-    if (phase !== "idle" || next === prev || next.length > 6) return;
+    if (phase !== "idle" || next === prev || next.length > 8) return;
 
     codeRef.current = next;
     setCode(next);
@@ -68,9 +68,9 @@ export default function OtpLockScreen({ email, onUnlocked }: OtpLockScreenProps)
     );
   }, [phase]);
 
-  // Al completar 6 dígitos se verifica con Supabase.
+  // Al completar 8 dígitos se verifica con Supabase.
   useEffect(() => {
-    if (code.length !== 6 || phase !== "idle" || verifyStarted.current) return;
+    if (code.length !== 8 || phase !== "idle" || verifyStarted.current) return;
     verifyStarted.current = true;
     setPhase("verifying");
 
@@ -84,7 +84,7 @@ export default function OtpLockScreen({ email, onUnlocked }: OtpLockScreenProps)
           current.map((reel, index) => {
             const last = reel.strip[reel.strip.length - 1];
             return {
-              strip: [last, randomDigit(), randomDigit(), "UNLOCK"[index]],
+              strip: [last, randomDigit(), randomDigit(), "UNLOCKED"[index]],
               shift: "-75%",
               spin: reel.spin + 1,
             };
@@ -126,7 +126,7 @@ export default function OtpLockScreen({ email, onUnlocked }: OtpLockScreenProps)
       event.target.value = codeRef.current;
       return;
     }
-    const digits = event.target.value.replace(/\D/g, "").slice(0, 6);
+    const digits = event.target.value.replace(/\D/g, "").slice(0, 8);
     event.target.value = digits;
     applyCode(digits);
   };
@@ -134,7 +134,7 @@ export default function OtpLockScreen({ email, onUnlocked }: OtpLockScreenProps)
   useEffect(() => {
     const onKeyDown = (event: KeyboardEvent) => {
       if (document.activeElement === inputRef.current || phase !== "idle") return;
-      if (/^[0-9]$/.test(event.key)) applyCode((codeRef.current + event.key).slice(0, 6));
+      if (/^[0-9]$/.test(event.key)) applyCode((codeRef.current + event.key).slice(0, 8));
       else if (event.key === "Backspace") applyCode(codeRef.current.slice(0, -1));
     };
     window.addEventListener("keydown", onKeyDown);
@@ -205,7 +205,7 @@ export default function OtpLockScreen({ email, onUnlocked }: OtpLockScreenProps)
             </div>
 
             <p className="otp-lock__label">
-              {phase === "success" ? "ACCESS GRANTED" : "ENTER THE 6-DIGIT CODE"}
+              {phase === "success" ? "ACCESS GRANTED" : "ENTER THE 8-DIGIT CODE"}
             </p>
 
             {phase === "success" && (
@@ -240,7 +240,7 @@ export default function OtpLockScreen({ email, onUnlocked }: OtpLockScreenProps)
         type="text"
         inputMode="numeric"
         autoComplete="off"
-        aria-label="Código de acceso de 6 dígitos"
+        aria-label="Código de acceso de 8 dígitos"
         value={code}
         onChange={onInputChange}
       />
