@@ -1326,9 +1326,9 @@ function Home() {
                 />
                 <label htmlFor="cart-terms-checkbox">
                   {t('He leído y acepto los')}{' '}
-                  <a href="/aviso-legal" onClick={(event) => event.stopPropagation()}>{t('Términos y Condiciones')}</a>
+                  <a href="/condiciones-venta" onClick={(event) => event.stopPropagation()}>{t('Términos y Condiciones')}</a>
                   {' '}{lang === 'en' ? 'and the' : 'y la'}{' '}
-                  <a href="/politica-privacidad" onClick={(event) => event.stopPropagation()}>{t('Política de Privacidad')}</a>
+                  <a href="/privacidad" onClick={(event) => event.stopPropagation()}>{t('Política de Privacidad')}</a>
                 </label>
               </div>
               {mesaActiva ? (
@@ -1425,8 +1425,12 @@ function Router() {
         <Route path="/" component={Home} />
         <Route path="/success" component={Success} />
         <Route path="/aviso-legal" component={() => <LegalPage kind="aviso-legal" />} />
-        <Route path="/politica-privacidad" component={() => <LegalPage kind="politica-privacidad" />} />
-        <Route path="/politica-cookies" component={() => <LegalPage kind="politica-cookies" />} />
+        <Route path="/privacidad" component={() => <LegalPage kind="privacidad" />} />
+        <Route path="/politica-privacidad" component={() => <LegalPage kind="privacidad" />} />
+        <Route path="/cookies" component={() => <LegalPage kind="cookies" />} />
+        <Route path="/politica-cookies" component={() => <LegalPage kind="cookies" />} />
+        <Route path="/condiciones-venta" component={() => <LegalPage kind="condiciones-venta" />} />
+        <Route path="/desistimiento" component={() => <LegalPage kind="desistimiento" />} />
         <Route path="/login" component={Login} />
         <Route path="/acceso-denegado" component={AccessDenied} />
         <Route path="/cocina" component={() => <ProtectedRoute requiredRole="cocina"><Cocina /></ProtectedRoute>} />

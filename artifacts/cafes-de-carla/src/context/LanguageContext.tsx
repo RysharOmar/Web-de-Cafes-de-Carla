@@ -170,6 +170,8 @@ const DICTIONARY: Record<string, Record<Lang, string>> = {
   'Aviso legal': { es: 'Aviso legal', en: 'Legal notice' },
   'Privacidad': { es: 'Privacidad', en: 'Privacy' },
   'Cookies': { es: 'Cookies', en: 'Cookies' },
+  'Condiciones de venta': { es: 'Condiciones de venta', en: 'Terms of sale' },
+  'Desistimiento': { es: 'Desistimiento', en: 'Right of withdrawal' },
   'Volver arriba': { es: 'Volver arriba', en: 'Back to top' },
   'Hecho para disfrutar sin prisa.': { es: 'Hecho para disfrutar sin prisa.', en: 'Made to be enjoyed without haste.' },
 
