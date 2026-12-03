@@ -134,7 +134,7 @@
 .hero-visual { position: relative; width: min(100%, 555px); justify-self: end; padding: 0 35px 27px 0; }
 .hero-photo { height: clamp(340px, 43vw, 486px); border-radius: 48% 48% 3px 3px; background: #dad1b8; position: relative; }
 .hero-photo img { width: 100%; height: 100%; object-fit: cover; object-position: center; display: block; }
-.photo-stamp { position: absolute; left: 16px; bottom: 20px; width: 109px; height: 109px; background: #85995b; color: #fbf4e5; border-radius: 50%; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; line-height: 1.05; box-shadow: 0 10px 28px rgba(0,0,0,.08); z-index: 2; transform: rotate(-10deg); }
+.photo-stamp { position: absolute; left: -16px; bottom: 24px; width: 109px; height: 109px; background: #85995b; color: #fbf4e5; border-radius: 50%; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; line-height: 1.05; box-shadow: 0 10px 28px rgba(0,0,0,.08); z-index: 20; overflow: visible; transform: rotate(-10deg); }
 .photo-stamp span { font-size: 10px; letter-spacing: .09em; }
 .photo-stamp strong { font-family: var(--app-font-serif); font-weight: 400; font-size: 23px; }
 .image-caption { position: absolute; bottom: 0; right: 37px; color: #947b61; font-size: 7px; letter-spacing: .1em; }
@@ -361,7 +361,7 @@
   .hero-footnote { margin-top: 31px; }
   .hero-visual { width: calc(100% - 25px); justify-self: center; padding-right: 17px; }
   .hero-photo { height: min(103vw, 430px); }
-  .photo-stamp { width: 90px; height: 90px; left: 12px; bottom: 14px; }
+  .photo-stamp { width: 90px; height: 90px; left: 0; bottom: 16px; }
   .photo-stamp strong { font-size: 20px; }
   .hero-side-note { right: -9px; top: 31px; font-size: 16px; }
   .image-caption { right: 14px; font-size: 6px; }
