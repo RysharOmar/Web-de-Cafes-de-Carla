@@ -205,26 +205,75 @@ const contentEs: Record<LegalPageKind, LegalContent> = {
   },
   desistimiento: {
     eyebrow: 'DESISTIMIENTO',
-    title: 'Derecho de desistimiento',
-    intro: 'Información sobre devoluciones y solicitudes relacionadas con pedidos.',
+    title: 'Modelo de formulario de desistimiento',
+    intro: 'Este documento solo se debe cumplimentar y enviar si desea desistir del contrato.',
     icon: <Undo2 size={24} aria-hidden="true" />,
     sections: [
       {
-        title: 'Productos de alimentación preparados',
-        body: <p>De conformidad con el artículo 103 del RDL 1/2007, el derecho de desistimiento no es aplicable a los productos de alimentación perecederos o preparados.</p>,
-      },
-      {
-        title: 'Producto incorrecto o defectuoso',
+        title: 'Formulario de desistimiento',
         body: (
           <>
-            <p>Si has recibido un producto incorrecto o defectuoso, contacta con nosotros y procederemos a la sustitución o reembolso.</p>
-            <div className="mt-4 rounded-xl border border-stone-200 bg-stone-50 p-5 dark:border-stone-700 dark:bg-stone-800/60">
-              <p className="font-medium text-[#4a3322] dark:text-[#f0eadc]">Contacto</p>
-              <p className="mt-2">Email: {EMAIL}</p>
-              <p>Teléfono: +34928493380</p>
-              <p className="mt-3 text-sm">Indica tu nombre, número de pedido, fecha y el motivo de la solicitud para que podamos atenderte con rapidez.</p>
+            <p className="font-medium text-[#4a3322] dark:text-[#f0eadc]">Asunto: Desistimiento del contrato</p>
+            <div className="mt-4 rounded-xl border border-stone-300 bg-stone-50 p-6 md:p-8 dark:border-stone-600 dark:bg-stone-800/60">
+              <h3 className="text-base font-semibold uppercase tracking-wide text-[#4a3322] dark:text-[#f0eadc]">A la atención de</h3>
+              <div className="mt-3 space-y-1 text-base leading-relaxed text-stone-700 dark:text-stone-300">
+                <p><strong>Nombre de la empresa:</strong> Cafés de Carla SL</p>
+                <p><strong>CIF:</strong> B35935071</p>
+                <p><strong>Dirección:</strong> Calle Córdoba 56, 9B, 35016, Las Palmas</p>
+                <p><strong>Teléfono:</strong> 928 49 33 80</p>
+                <p><strong>Correo electrónico:</strong> <a href="mailto:hola@cafesdecarla.es" className="underline underline-offset-2 hover:text-[#6b7c51] dark:hover:text-[#c8d4a8]">hola@cafesdecarla.es</a></p>
+                <p><strong>Titular de la página web:</strong> <a href="https://cafes-de-carla.vercel.app" className="underline underline-offset-2 hover:text-[#6b7c51] dark:hover:text-[#c8d4a8]">https://cafes-de-carla.vercel.app</a></p>
+              </div>
+
+              <div className="mt-6 border-t border-stone-200 pt-6 dark:border-stone-700">
+                <p>Por medio de la presente, pongo en su conocimiento mi voluntad de <strong>DESISTIR</strong> de nuestro contrato de venta de los siguientes bienes y/o prestación de los siguientes servicios:</p>
+
+                <div className="mt-4 space-y-4">
+                  <div>
+                    <p className="font-medium text-[#4a3322] dark:text-[#f0eadc]">Tipo de producto(s) y/o servicio(s) y descripción del/los mismo(s) (incluya, en su caso, el número de referencia):</p>
+                    <p className="mt-2 border-b border-dashed border-stone-400 pb-2 text-stone-500 dark:border-stone-500 dark:text-stone-400">........................................................................................................................................</p>
+                    <p className="mt-2 border-b border-dashed border-stone-400 pb-2 text-stone-500 dark:border-stone-500 dark:text-stone-400">........................................................................................................................................</p>
+                  </div>
+                  <p><strong>N.º del pedido:</strong> <span className="inline-block min-w-[12rem] border-b border-dashed border-stone-400 text-stone-500 dark:border-stone-500 dark:text-stone-400">........................................................</span></p>
+                  <p><strong>Fecha en la que se realizó o suscribió el pedido:</strong> <span className="inline-block min-w-[10rem] border-b border-dashed border-stone-400 text-stone-500 dark:border-stone-500 dark:text-stone-400">....................................</span></p>
+                  <p><strong>Fecha de recepción del pedido:</strong> <span className="inline-block min-w-[10rem] border-b border-dashed border-stone-400 text-stone-500 dark:border-stone-500 dark:text-stone-400">....................................................</span></p>
+                </div>
+              </div>
+
+              <div className="mt-6 border-t border-stone-200 pt-6 dark:border-stone-700">
+                <h3 className="text-base font-semibold uppercase tracking-wide text-[#4a3322] dark:text-[#f0eadc]">Datos del consumidor</h3>
+                <div className="mt-3 space-y-3">
+                  <p><strong>Nombre y documento de identidad (DNI/NIE/Pasaporte) (se adjunta copia):</strong></p>
+                  <p className="border-b border-dashed border-stone-400 pb-2 text-stone-500 dark:border-stone-500 dark:text-stone-400">........................................................................................................................................</p>
+                  <p><strong>Dirección completa:</strong></p>
+                  <p className="border-b border-dashed border-stone-400 pb-2 text-stone-500 dark:border-stone-500 dark:text-stone-400">........................................................................................................................................</p>
+                  <p><strong>Teléfono:</strong> <span className="inline-block min-w-[12rem] border-b border-dashed border-stone-400 text-stone-500 dark:border-stone-500 dark:text-stone-400">...........................................................................................</span></p>
+                  <p><strong>Correo electrónico:</strong> <span className="inline-block min-w-[12rem] border-b border-dashed border-stone-400 text-stone-500 dark:border-stone-500 dark:text-stone-400">.............................................................................</span></p>
+                  <p><strong>Firma del consumidor (solo si el formulario se presenta en papel):</strong></p>
+                  <p className="border-b border-dashed border-stone-400 pb-2 text-stone-500 dark:border-stone-500 dark:text-stone-400">........................................................................................................................................</p>
+                </div>
+              </div>
             </div>
           </>
+        ),
+      },
+      {
+        title: 'Derecho de desistimiento',
+        body: (
+          <>
+            <p>En virtud de lo previsto en el Real Decreto Legislativo 1/2007, de 16 de noviembre, por el que se aprueba el texto refundido de la Ley General para la Defensa de los Consumidores y Usuarios y otras leyes complementarias, el consumidor tiene derecho a desistir del contrato celebrado a distancia en un plazo de <strong>14 días naturales</strong> sin necesidad de justificación.</p>
+            <p>El plazo de desistimiento expirará a los 14 días naturales del día de la celebración del contrato.</p>
+            <p>Para ejercer el derecho de desistimiento, el consumidor deberá notificar su decisión de desistir del contrato a través de una declaración inequívoca (por ejemplo, una carta enviada por correo postal o correo electrónico). Podrá utilizar este modelo de formulario de desistimiento, aunque su uso no es obligatorio. El consumidor tiene, asimismo, la opción de cumplimentar y enviar electrónicamente el modelo de formulario de desistimiento o cualquier otra declaración inequívoca enviándolo al correo electrónico <a href="mailto:hola@cafesdecarla.es" className="underline underline-offset-2 hover:text-[#6b7c51] dark:hover:text-[#c8d4a8]">hola@cafesdecarla.es</a>.</p>
+          </>
+        ),
+      },
+      {
+        title: 'Excepción legal (muy importante para hostelería)',
+        body: (
+          <div className="rounded-xl border border-amber-200 bg-amber-50/70 p-5 dark:border-amber-800/60 dark:bg-amber-950/20">
+            <p>Se excluye del derecho de desistimiento a los contratos mencionados en el artículo 103 del Real Decreto Legislativo 1/2007, de 16 de noviembre. En concreto, y según el artículo 103.1.d), el derecho de desistimiento <strong>no será aplicable</strong> a los contratos que se refieran a productos que puedan deteriorarse o caducar con rapidez (como es el caso de los productos de alimentación y bebidas preparadas).</p>
+            <p className="mt-3">Por lo tanto, este formulario solo aplicará a errores en el pedido o a productos no perecederos (como el café en grano o molido), nunca a comida preparada o bebidas abiertas.</p>
+          </div>
         ),
       },
     ],
@@ -291,12 +340,77 @@ const contentEn: Record<LegalPageKind, LegalContent> = {
   },
   desistimiento: {
     eyebrow: 'WITHDRAWAL',
-    title: 'Right of withdrawal',
-    intro: 'Information about returns and requests related to orders.',
+    title: 'Model withdrawal form',
+    intro: 'This document should only be completed and sent if you wish to withdraw from the contract.',
     icon: <Undo2 size={24} aria-hidden="true" />,
     sections: [
-      { title: 'Prepared food products', body: <p>In accordance with Article 103 of RDL 1/2007, the right of withdrawal does not apply to perishable or prepared food products.</p> },
-      { title: 'Incorrect or defective product', body: <><p>If you received an incorrect or defective product, contact us and we will proceed with a replacement or refund.</p><div className="mt-4 rounded-xl border border-stone-200 bg-stone-50 p-5 dark:border-stone-700 dark:bg-stone-800/60"><p className="font-medium text-[#4a3322] dark:text-[#f0eadc]">Contact</p><p className="mt-2">Email: {EMAIL}</p><p>Phone: +34928493380</p><p className="mt-3 text-sm">Please include your name, order number, date, and reason for the request so we can assist you quickly.</p></div></> },
+      {
+        title: 'Withdrawal form',
+        body: (
+          <>
+            <p className="font-medium text-[#4a3322] dark:text-[#f0eadc]">Subject: Withdrawal from the contract</p>
+            <div className="mt-4 rounded-xl border border-stone-300 bg-stone-50 p-6 md:p-8 dark:border-stone-600 dark:bg-stone-800/60">
+              <h3 className="text-base font-semibold uppercase tracking-wide text-[#4a3322] dark:text-[#f0eadc]">To the attention of</h3>
+              <div className="mt-3 space-y-1 text-base leading-relaxed text-stone-700 dark:text-stone-300">
+                <p><strong>Company name:</strong> Cafés de Carla SL</p>
+                <p><strong>Tax ID (CIF):</strong> B35935071</p>
+                <p><strong>Address:</strong> Calle Córdoba 56, 9B, 35016, Las Palmas</p>
+                <p><strong>Phone:</strong> 928 49 33 80</p>
+                <p><strong>Email:</strong> <a href="mailto:hola@cafesdecarla.es" className="underline underline-offset-2 hover:text-[#6b7c51] dark:hover:text-[#c8d4a8]">hola@cafesdecarla.es</a></p>
+                <p><strong>Website owner:</strong> <a href="https://cafes-de-carla.vercel.app" className="underline underline-offset-2 hover:text-[#6b7c51] dark:hover:text-[#c8d4a8]">https://cafes-de-carla.vercel.app</a></p>
+              </div>
+
+              <div className="mt-6 border-t border-stone-200 pt-6 dark:border-stone-700">
+                <p>I hereby notify you of my decision to <strong>WITHDRAW</strong> from our contract for the sale of the following goods and/or provision of the following services:</p>
+
+                <div className="mt-4 space-y-4">
+                  <div>
+                    <p className="font-medium text-[#4a3322] dark:text-[#f0eadc]">Type of product(s) and/or service(s) and description (include reference number, if applicable):</p>
+                    <p className="mt-2 border-b border-dashed border-stone-400 pb-2 text-stone-500 dark:border-stone-500 dark:text-stone-400">........................................................................................................................................</p>
+                    <p className="mt-2 border-b border-dashed border-stone-400 pb-2 text-stone-500 dark:border-stone-500 dark:text-stone-400">........................................................................................................................................</p>
+                  </div>
+                  <p><strong>Order No.:</strong> <span className="inline-block min-w-[12rem] border-b border-dashed border-stone-400 text-stone-500 dark:border-stone-500 dark:text-stone-400">........................................................</span></p>
+                  <p><strong>Date the order was placed or subscribed:</strong> <span className="inline-block min-w-[10rem] border-b border-dashed border-stone-400 text-stone-500 dark:border-stone-500 dark:text-stone-400">....................................</span></p>
+                  <p><strong>Date the order was received:</strong> <span className="inline-block min-w-[10rem] border-b border-dashed border-stone-400 text-stone-500 dark:border-stone-500 dark:text-stone-400">....................................................</span></p>
+                </div>
+              </div>
+
+              <div className="mt-6 border-t border-stone-200 pt-6 dark:border-stone-700">
+                <h3 className="text-base font-semibold uppercase tracking-wide text-[#4a3322] dark:text-[#f0eadc]">Consumer details</h3>
+                <div className="mt-3 space-y-3">
+                  <p><strong>Name and identity document (DNI/NIE/Passport) (copy attached):</strong></p>
+                  <p className="border-b border-dashed border-stone-400 pb-2 text-stone-500 dark:border-stone-500 dark:text-stone-400">........................................................................................................................................</p>
+                  <p><strong>Full address:</strong></p>
+                  <p className="border-b border-dashed border-stone-400 pb-2 text-stone-500 dark:border-stone-500 dark:text-stone-400">........................................................................................................................................</p>
+                  <p><strong>Phone:</strong> <span className="inline-block min-w-[12rem] border-b border-dashed border-stone-400 text-stone-500 dark:border-stone-500 dark:text-stone-400">...........................................................................................</span></p>
+                  <p><strong>Email:</strong> <span className="inline-block min-w-[12rem] border-b border-dashed border-stone-400 text-stone-500 dark:border-stone-500 dark:text-stone-400">.............................................................................</span></p>
+                  <p><strong>Consumer signature (only if this form is submitted on paper):</strong></p>
+                  <p className="border-b border-dashed border-stone-400 pb-2 text-stone-500 dark:border-stone-500 dark:text-stone-400">........................................................................................................................................</p>
+                </div>
+              </div>
+            </div>
+          </>
+        ),
+      },
+      {
+        title: 'Right of withdrawal',
+        body: (
+          <>
+            <p>Under Royal Legislative Decree 1/2007 of 16 November, approving the consolidated text of the General Law for the Defence of Consumers and Users and other complementary laws, consumers have the right to withdraw from a distance contract within <strong>14 calendar days</strong> without giving any reason.</p>
+            <p>The withdrawal period will expire 14 calendar days from the day the contract was concluded.</p>
+            <p>To exercise the right of withdrawal, the consumer must notify their decision by means of an unequivocal statement (for example, a letter sent by post or email). They may use this model withdrawal form, although its use is not mandatory. The consumer also has the option to complete and send this model withdrawal form electronically, or any other unequivocal statement, by email to <a href="mailto:hola@cafesdecarla.es" className="underline underline-offset-2 hover:text-[#6b7c51] dark:hover:text-[#c8d4a8]">hola@cafesdecarla.es</a>.</p>
+          </>
+        ),
+      },
+      {
+        title: 'Legal exception (important for hospitality)',
+        body: (
+          <div className="rounded-xl border border-amber-200 bg-amber-50/70 p-5 dark:border-amber-800/60 dark:bg-amber-950/20">
+            <p>The right of withdrawal does not apply to contracts referred to in Article 103 of Royal Legislative Decree 1/2007 of 16 November. In particular, under Article 103.1.d), the right of withdrawal <strong>does not apply</strong> to contracts for goods liable to deteriorate or expire rapidly (such as prepared food and beverages).</p>
+            <p className="mt-3">Therefore, this form only applies to order errors or non-perishable products (such as whole bean or ground coffee), never to prepared food or opened drinks.</p>
+          </div>
+        ),
+      },
     ],
   },
 };
