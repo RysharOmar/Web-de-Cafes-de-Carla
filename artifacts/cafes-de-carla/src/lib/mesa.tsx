@@ -38,10 +38,6 @@ export function persistMesaActiva(mesa: string | null) {
   }
 }
 
-export function clearMesaActiva() {
-  persistMesaActiva(null);
-}
-
 export function withMesa(path: string, mesa: string | null | undefined): string {
   if (!mesa) return path;
   if (!path || path.startsWith('http') || path.startsWith('mailto:') || path.startsWith('tel:') || path.startsWith('#')) return path;
@@ -61,13 +57,11 @@ export function withMesa(path: string, mesa: string | null | undefined): string 
 type MesaContextValue = {
   mesaActiva: string | null;
   setMesaActiva: (mesa: string | null) => void;
-  clearMesa: () => void;
 };
 
 const MesaContext = createContext<MesaContextValue>({
   mesaActiva: null,
   setMesaActiva: () => {},
-  clearMesa: () => {},
 });
 
 export function MesaProvider({ children }: { children: ReactNode }) {
@@ -81,25 +75,28 @@ export function MesaProvider({ children }: { children: ReactNode }) {
       setMesaActivaState(fromUrl);
       return;
     }
+
     const fromStorage = readMesaFromStorage();
     setMesaActivaState(fromStorage);
-  }, [location]);
+
+    // Si hay mesa en sesión pero falta en la URL, restaurarla automáticamente.
+    if (fromStorage && typeof window !== 'undefined') {
+      const params = new URLSearchParams(window.location.search);
+      if (!params.get('mesa')) {
+        params.set('mesa', fromStorage);
+        const qs = params.toString();
+        const target = `${location}${qs ? `?${qs}` : ''}${window.location.hash}`;
+        navigate(target, { replace: true });
+      }
+    }
+  }, [location, navigate]);
 
   const setMesaActiva = useCallback((mesa: string | null) => {
     persistMesaActiva(mesa);
     setMesaActivaState(mesa && mesa.trim() ? mesa.trim() : null);
   }, []);
 
-  const clearMesa = useCallback(() => {
-    clearMesaActiva();
-    setMesaActivaState(null);
-    const url = new URL(window.location.href);
-    url.searchParams.delete('mesa');
-    const clean = `${url.pathname}${url.search}${url.hash}` || '/';
-    navigate(clean, { replace: true });
-  }, [navigate]);
-
-  const value = useMemo(() => ({ mesaActiva, setMesaActiva, clearMesa }), [mesaActiva, setMesaActiva, clearMesa]);
+  const value = useMemo(() => ({ mesaActiva, setMesaActiva }), [mesaActiva, setMesaActiva]);
   return <MesaContext.Provider value={value}>{children}</MesaContext.Provider>;
 }
 

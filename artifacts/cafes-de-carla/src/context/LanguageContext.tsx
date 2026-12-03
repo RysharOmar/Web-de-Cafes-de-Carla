@@ -254,7 +254,6 @@ const DICTIONARY: Record<string, Record<Lang, string>> = {
     es: 'Estás en el local · Pide lo que quieras y paga al final',
     en: 'You are in the restaurant · Order what you want and pay at the end',
   },
-  'Salir del modo mesa': { es: 'Salir del modo mesa', en: 'Leave table mode' },
   'No se ha detectado una mesa activa.': { es: 'No se ha detectado una mesa activa.', en: 'No active table detected.' },
   '¡Pedido enviado a cocina!': { es: '¡Pedido enviado a cocina!', en: 'Order sent to the kitchen!' },
   'Aviso enviado al camarero': { es: 'Aviso enviado al camarero', en: 'Notice sent to the waiter' },

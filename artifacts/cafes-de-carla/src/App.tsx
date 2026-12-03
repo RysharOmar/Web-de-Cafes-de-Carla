@@ -303,7 +303,7 @@ function Home() {
   };
   const cartDrawerRef = useRef<HTMLElement>(null);
 
-  const { mesaActiva, clearMesa } = useMesa();
+  const { mesaActiva } = useMesa();
 
   const STORAGE_KEY = 'cafes_de_carla_orders';
 
@@ -1000,7 +1000,6 @@ function Home() {
           <div className="mesa-banner-inner section-wrap">
             <span className="mesa-badge">🍽️ {t('MESA')} {mesaActiva}</span>
             <span className="mesa-note">{t('Estás en el local · Pide lo que quieras y paga al final')}</span>
-            <button type="button" className="mesa-exit-btn focus-ring" onClick={clearMesa}>{t('Salir del modo mesa')}</button>
           </div>
         </section>
       )}
