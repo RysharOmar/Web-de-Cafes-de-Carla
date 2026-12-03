@@ -1017,7 +1017,7 @@ function Home() {
             <div className="hero-photo photo-frame">
               <img src="/hero-cafe.jpg" alt={t('Café servido en Cafés de Carla')} width="1200" height="900" fetchPriority="high" className="w-full h-full object-cover object-center" data-testid="img-sample-hero" />
             </div>
-            <div className="photo-stamp absolute z-20 overflow-visible" aria-hidden="true"><span>un momento</span><strong>{t('un momento para ti')}</strong></div>
+            <div className="photo-stamp hidden md:flex absolute z-20 overflow-visible p-5" aria-hidden="true"><span>un momento</span><strong>{t('un momento para ti')}</strong></div>
             <div className="hero-side-note serif">{lang === 'en' ? <>Taking<br />your time<br />also tastes good.</> : <>Tomarse<br />el tiempo<br />también sabe.</>}</div>
           </div>
           <div className="hero-seal" aria-hidden="true"><span>{t('Huele · Saborea · Disfruta')}</span><b>CD</b></div>
