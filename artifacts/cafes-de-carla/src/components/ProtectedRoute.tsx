@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react';
 import { Redirect } from 'wouter';
 import { useAuth } from '@/context/AuthContext';
+import { useMesa, withMesa } from '@/lib/mesa';
 
 type ProtectedRouteProps = {
   requiredRole?: 'admin' | 'cocina';
@@ -9,6 +10,7 @@ type ProtectedRouteProps = {
 
 export default function ProtectedRoute({ requiredRole, children }: ProtectedRouteProps) {
   const { session, role, loading } = useAuth();
+  const { mesaActiva } = useMesa();
 
   if (loading) {
     return (
@@ -19,10 +21,10 @@ export default function ProtectedRoute({ requiredRole, children }: ProtectedRout
     );
   }
 
-  if (!session) return <Redirect to="/login" />;
+  if (!session) return <Redirect to={withMesa('/login', mesaActiva)} />;
 
   if (requiredRole && role !== requiredRole) {
-    return <Redirect to="/acceso-denegado" />;
+    return <Redirect to={withMesa('/acceso-denegado', mesaActiva)} />;
   }
 
   return <>{children}</>;

@@ -422,6 +422,7 @@
   align-items: center;
   gap: 16px;
   justify-content: center;
+  flex-wrap: wrap;
 }
 .mesa-badge {
   display: inline-flex;
@@ -439,6 +440,36 @@
 .mesa-note {
   font-size: 12px;
   color: #7c6f5e;
+}
+.mesa-exit-btn {
+  margin-left: auto;
+  padding: 6px 12px;
+  border: 1px solid #c9bda8;
+  border-radius: 999px;
+  background: transparent;
+  color: #6b5a47;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: .04em;
+  cursor: pointer;
+  transition: background-color .2s, border-color .2s, color .2s;
+}
+.mesa-exit-btn:hover {
+  background: rgba(74, 51, 34, 0.06);
+  border-color: #a8967e;
+  color: #4a3322;
+}
+.dark .mesa-exit-btn {
+  border-color: #4a4035;
+  color: #d6cbb8;
+}
+.dark .mesa-exit-btn:hover {
+  background: rgba(240, 234, 220, 0.08);
+  border-color: #6b6155;
+  color: #f0eadc;
+}
+@media (max-width: 680px) {
+  .mesa-exit-btn { margin-left: 0; }
 }
 
 /* Panel de cocina: tablero agrupado por mesa */

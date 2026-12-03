@@ -21,6 +21,7 @@ import Success from '@/pages/success';
 import Cocina from '@/pages/cocina';
 import Admin from '@/pages/admin';
 import { Route, Switch, useLocation, Router as WouterRouter } from 'wouter';
+import { MesaProvider, SmartLink, useMesa, useMesaNavigate, withMesa } from '@/lib/mesa';
 import {
   displaySizeLabel,
   groupProductos,
@@ -302,8 +303,7 @@ function Home() {
   };
   const cartDrawerRef = useRef<HTMLElement>(null);
 
-  const searchParams = new URLSearchParams(window.location.search);
-  const mesaActiva = searchParams.get('mesa'); // ej: "5" o null
+  const { mesaActiva, clearMesa } = useMesa();
 
   const STORAGE_KEY = 'cafes_de_carla_orders';
 
@@ -1000,6 +1000,7 @@ function Home() {
           <div className="mesa-banner-inner section-wrap">
             <span className="mesa-badge">🍽️ {t('MESA')} {mesaActiva}</span>
             <span className="mesa-note">{t('Estás en el local · Pide lo que quieras y paga al final')}</span>
+            <button type="button" className="mesa-exit-btn focus-ring" onClick={clearMesa}>{t('Salir del modo mesa')}</button>
           </div>
         </section>
       )}
@@ -1326,9 +1327,9 @@ function Home() {
                 />
                 <label htmlFor="cart-terms-checkbox">
                   {t('He leído y acepto los')}{' '}
-                  <a href="/condiciones-venta" onClick={(event) => event.stopPropagation()}>{t('Términos y Condiciones')}</a>
+                  <SmartLink to="/condiciones-venta" onClick={(event) => event.stopPropagation()}>{t('Términos y Condiciones')}</SmartLink>
                   {' '}{lang === 'en' ? 'and the' : 'y la'}{' '}
-                  <a href="/privacidad" onClick={(event) => event.stopPropagation()}>{t('Política de Privacidad')}</a>
+                  <SmartLink to="/privacidad" onClick={(event) => event.stopPropagation()}>{t('Política de Privacidad')}</SmartLink>
                 </label>
               </div>
               {mesaActiva ? (
@@ -1453,7 +1454,11 @@ function App() {
         <Toaster />
         <CookieBanner />
         <AuthProvider>
-          <WouterRouter base={import.meta.env.BASE_URL.replace(/\/$/, '')}><Router /></WouterRouter>
+          <WouterRouter base={import.meta.env.BASE_URL.replace(/\/$/, '')}>
+            <MesaProvider>
+              <Router />
+            </MesaProvider>
+          </WouterRouter>
         </AuthProvider>
       </TooltipProvider>
     </QueryClientProvider>

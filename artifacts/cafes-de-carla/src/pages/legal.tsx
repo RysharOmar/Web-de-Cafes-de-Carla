@@ -5,6 +5,7 @@ import ThemeToggle from '@/components/theme-toggle';
 import LangToggle from '@/components/lang-toggle';
 import { useLanguage } from '@/context/LanguageContext';
 import { resetCookieConsent } from '@/lib/cookie-consent';
+import { SmartLink } from '@/lib/mesa';
 
 export type LegalPageKind = 'aviso-legal' | 'privacidad' | 'cookies' | 'condiciones-venta' | 'desistimiento';
 
@@ -423,11 +424,11 @@ export default function LegalPage({ kind }: { kind: LegalPageKind }) {
     <div className="site-shell grain min-h-[100dvh] bg-[#f5f0e5] dark:bg-[#1A1614]">
       <header className="site-header">
         <div className="header-inner section-wrap">
-          <a href="/" className="text-cta focus-ring" data-testid="button-back-home">
+          <SmartLink to="/" className="text-cta focus-ring" data-testid="button-back-home">
             <ArrowLeft size={15} aria-hidden="true" /> {t('Volver a la carta')}
-          </a>
+          </SmartLink>
           <div style={{ flex: 1 }} />
-          <span className="serif" style={{ fontSize: '20px', color: '#4a3322' }}>Cafés de Carla</span>
+          <SmartLink to="/" className="serif focus-ring" style={{ fontSize: '20px', color: '#4a3322', textDecoration: 'none' }}>Cafés de Carla</SmartLink>
           <div style={{ flex: 1 }} />
           <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
             <ThemeToggle />

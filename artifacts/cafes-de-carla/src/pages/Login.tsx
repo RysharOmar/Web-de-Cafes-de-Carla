@@ -1,13 +1,13 @@
 import { useState, type FormEvent } from 'react';
-import { useLocation } from 'wouter';
 import { LockKeyhole, Mail } from 'lucide-react';
 import { useAuth } from '@/context/AuthContext';
 import { useLanguage } from '@/context/LanguageContext';
 import { supabase } from '@/lib/supabaseClient';
 import OtpLockScreen from '@/components/OtpLockScreen';
+import { useMesaNavigate } from '@/lib/mesa';
 
 export default function Login() {
-  const [, navigate] = useLocation();
+  const navigate = useMesaNavigate();
   const { signInWithPassword } = useAuth();
   const { t } = useLanguage();
   const [email, setEmail] = useState('');

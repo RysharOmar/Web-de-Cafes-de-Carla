@@ -2,6 +2,7 @@ import { Check, ArrowUpRight } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { displaySizeLabel } from '@/lib/products';
 import { useLanguage } from '@/context/LanguageContext';
+import { SmartLink } from '@/lib/mesa';
 
 type CartSummaryItem = {
   name: string;
@@ -73,9 +74,9 @@ export default function Success() {
           </div>
         </div>
 
-        <a href="/" className="focus-ring w-full py-3.5 rounded-full bg-[#81945b] text-white font-semibold text-sm flex items-center justify-center gap-2 hover:bg-[#637746] transition-colors shadow-md shadow-[#81945b]/20">
+        <SmartLink to="/" className="focus-ring w-full py-3.5 rounded-full bg-[#81945b] text-white font-semibold text-sm flex items-center justify-center gap-2 hover:bg-[#637746] transition-colors shadow-md shadow-[#81945b]/20">
           {t('Volver a la cafetería')} <ArrowUpRight size={16} />
-        </a>
+        </SmartLink>
 
         <p className="text-[10px] text-[#948675]">{t('Este recibo corresponde a una compra en modo de prueba.')}</p>
       </div>

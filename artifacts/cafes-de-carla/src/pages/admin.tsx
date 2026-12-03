@@ -1,6 +1,6 @@
 import { useEffect, useState, type FormEvent } from 'react';
-import { useLocation } from 'wouter';
 import { Check, X, Clock, Lock, RefreshCw, LogOut } from 'lucide-react';
+import { useMesaNavigate } from '@/lib/mesa';
 import type { ApiProducto } from '@/lib/products';
 import { useAuth } from '@/context/AuthContext';
 import { useLanguage } from '@/context/LanguageContext';
@@ -47,7 +47,7 @@ function Header({ onLogout }: { onLogout?: () => void }) {
 }
 
 export default function Admin() {
-  const [, navigate] = useLocation();
+  const navigate = useMesaNavigate();
   const { signOut } = useAuth();
   const { t } = useLanguage();
   const [productos, setProductos] = useState<ApiProducto[]>([]);

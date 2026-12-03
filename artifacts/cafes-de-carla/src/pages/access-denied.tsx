@@ -1,5 +1,6 @@
 import { ShieldAlert } from 'lucide-react';
 import LegalLinks from '@/components/legal-links';
+import { SmartLink } from '@/lib/mesa';
 
 export default function AccessDenied() {
   return (
@@ -14,8 +15,8 @@ export default function AccessDenied() {
           </div>
         </div>
         <div className="login-card-actions">
-          <a href="/" className="cookie-banner-btn cookie-banner-btn--primary">Volver a la carta</a>
-          <a href="/login" className="cookie-banner-btn cookie-banner-btn--ghost">Cambiar de cuenta</a>
+          <SmartLink to="/" className="cookie-banner-btn cookie-banner-btn--primary">Volver a la carta</SmartLink>
+          <SmartLink to="/login" className="cookie-banner-btn cookie-banner-btn--ghost">Cambiar de cuenta</SmartLink>
         </div>
       </main>
       <footer className="site-footer">

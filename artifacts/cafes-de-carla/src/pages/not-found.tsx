@@ -3,6 +3,7 @@ import LegalLinks from '@/components/legal-links';
 import ThemeToggle from '@/components/theme-toggle';
 import LangToggle from '@/components/lang-toggle';
 import { useLanguage } from '@/context/LanguageContext';
+import { SmartLink } from '@/lib/mesa';
 
 export default function NotFound() {
   const { t, lang } = useLanguage();
@@ -10,7 +11,7 @@ export default function NotFound() {
     <div className="site-shell grain notfound-shell">
       <header className="site-header">
         <div className="header-inner section-wrap">
-          <span className="serif" style={{ fontSize: '20px', color: '#4a3322' }}>Cafés de Carla</span>
+          <SmartLink to="/" className="serif focus-ring" style={{ fontSize: '20px', color: '#4a3322', textDecoration: 'none' }}>Cafés de Carla</SmartLink>
           <div style={{ flex: 1 }} />
           <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
             <ThemeToggle />
@@ -41,9 +42,9 @@ export default function NotFound() {
           </p>
 
           <div className="notfound-actions">
-            <a href="/" className="notfound-btn notfound-btn--primary focus-ring" data-testid="link-notfound-home">
+            <SmartLink to="/" className="notfound-btn notfound-btn--primary focus-ring" data-testid="link-notfound-home">
               {t('Volver al inicio')} <ArrowRight size={16} aria-hidden="true" />
-            </a>
+            </SmartLink>
           </div>
         </div>
       </main>
