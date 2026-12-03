@@ -268,7 +268,7 @@ const contentEs: Record<LegalPageKind, LegalContent> = {
         ),
       },
       {
-        title: 'Excepción legal (muy importante para hostelería)',
+        title: 'Excepción legal',
         body: (
           <div className="rounded-xl border border-amber-200 bg-amber-50/70 p-5 dark:border-amber-800/60 dark:bg-amber-950/20">
             <p>Se excluye del derecho de desistimiento a los contratos mencionados en el artículo 103 del Real Decreto Legislativo 1/2007, de 16 de noviembre. En concreto, y según el artículo 103.1.d), el derecho de desistimiento <strong>no será aplicable</strong> a los contratos que se refieran a productos que puedan deteriorarse o caducar con rapidez (como es el caso de los productos de alimentación y bebidas preparadas).</p>
@@ -403,7 +403,7 @@ const contentEn: Record<LegalPageKind, LegalContent> = {
         ),
       },
       {
-        title: 'Legal exception (important for hospitality)',
+        title: 'Legal exception',
         body: (
           <div className="rounded-xl border border-amber-200 bg-amber-50/70 p-5 dark:border-amber-800/60 dark:bg-amber-950/20">
             <p>The right of withdrawal does not apply to contracts referred to in Article 103 of Royal Legislative Decree 1/2007 of 16 November. In particular, under Article 103.1.d), the right of withdrawal <strong>does not apply</strong> to contracts for goods liable to deteriorate or expire rapidly (such as prepared food and beverages).</p>
