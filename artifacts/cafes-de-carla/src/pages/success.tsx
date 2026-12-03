@@ -49,7 +49,7 @@ export default function Success() {
             )}
           </h1>
           <p className="text-[#6d6755] text-sm leading-relaxed mt-3">
-            {t('Tu compra de prueba se ha confirmado. Gracias por pasarte por')} <strong>Cafés de Carla</strong>.
+            {t('Tu pago se ha confirmado. Gracias por pasarte por')} <strong>Cafés de Carla</strong>.
           </p>
         </div>
 
@@ -78,7 +78,7 @@ export default function Success() {
           {t('Volver a la cafetería')} <ArrowUpRight size={16} />
         </SmartLink>
 
-        <p className="text-[10px] text-[#948675]">{t('Este recibo corresponde a una compra en modo de prueba.')}</p>
+        <p className="text-[10px] text-[#948675]">{t('Gracias por tu pedido en Cafés de Carla.')}</p>
       </div>
     </div>
   );

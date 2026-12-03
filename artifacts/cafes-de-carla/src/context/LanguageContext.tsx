@@ -50,7 +50,6 @@ const DICTIONARY: Record<string, Record<Lang, string>> = {
     es: 'La carta está vacía en este momento. Vuelve a intentarlo en unos minutos.',
     en: 'The menu is empty at the moment. Please try again in a few minutes.',
   },
-  'IMAGEN DE MUESTRA': { es: 'IMAGEN DE MUESTRA', en: 'SAMPLE IMAGE' },
 
   // Carrito / checkout
   'Tu carrito': { es: 'Tu carrito', en: 'Your cart' },
@@ -110,9 +109,9 @@ const DICTIONARY: Record<string, Record<Lang, string>> = {
     en: 'A coffee prepared with care. A little moment for you. At Cafés de Carla, every pause deserves to be savored.',
   },
   'Descubre la carta': { es: 'Descubre la carta', en: 'Discover the menu' },
-  'Imagen de muestra, no fotografía del local: café servido en cerámica bajo luz natural': {
-    es: 'Imagen de muestra, no fotografía del local: café servido en cerámica bajo luz natural',
-    en: 'Sample image, not a photo of the premises: coffee served in ceramic under natural light',
+  'Café servido en Cafés de Carla': {
+    es: 'Café servido en Cafés de Carla',
+    en: 'Coffee served at Cafés de Carla',
   },
   'un momento para ti': { es: 'un momento para ti', en: 'a moment for you' },
   'Tomarse el tiempo también sabe.': { es: 'Tomarse el tiempo también sabe.', en: 'Taking your time also tastes good.' },
@@ -127,15 +126,11 @@ const DICTIONARY: Record<string, Record<Lang, string>> = {
   'despacio sabe mejor': { es: 'despacio sabe mejor', en: 'slowly tastes better' },
   '02 / PARA DISFRUTAR': { es: '02 / PARA DISFRUTAR', en: '02 / TO ENJOY' },
   'Algo rico, en buena compañía.': { es: 'Algo rico, en buena compañía.', en: 'Something delicious, in good company.' },
-  'Nuestra carta se actualiza desde la base de datos: productos, precios, tamaños y disponibilidad en tiempo real.': {
-    es: 'Nuestra carta se actualiza desde la base de datos: productos, precios, tamaños y disponibilidad en tiempo real.',
-    en: 'Our menu updates from the database: products, prices, sizes, and availability in real-time.',
+  'Explora nuestra selección de cafés, repostería artesanal y bocadillos preparados al momento. Encuentra tu favorito, elige el tamaño y nosotros nos encargamos del resto.': {
+    es: 'Explora nuestra selección de cafés, repostería artesanal y bocadillos preparados al momento. Encuentra tu favorito, elige el tamaño y nosotros nos encargamos del resto.',
+    en: 'Explore our selection of coffees, artisan pastries, and freshly made sandwiches. Find your favorite, choose your size, and let us take care of the rest.',
   },
   'EN LA CARTA': { es: 'EN LA CARTA', en: 'ON THE MENU' },
-  'Precios y disponibilidad actualizados desde la base de datos. Las fotos son ilustrativas.': {
-    es: 'Precios y disponibilidad actualizados desde la base de datos. Las fotos son ilustrativas.',
-    en: 'Prices and availability updated from the database. Photos are illustrative.',
-  },
   'EL PLACER DE HACER UNA COSA A LA VEZ': { es: 'EL PLACER DE HACER UNA COSA A LA VEZ', en: 'THE PLEASURE OF DOING ONE THING AT A TIME' },
   '03 / CUANDO QUIERAS': { es: '03 / CUANDO QUIERAS', en: '03 / WHENEVER YOU WANT' },
   'La mesa está servida.': { es: 'La mesa está servida.', en: 'The table is set.' },
@@ -276,14 +271,14 @@ const DICTIONARY: Record<string, Record<Lang, string>> = {
   'Pago completado': { es: 'Pago completado', en: 'Payment completed' },
   '¡Marchando': { es: '¡Marchando', en: 'Coming right up' },
   'un americanito': { es: 'un americanito', en: 'an americano' },
-  'Tu compra de prueba se ha confirmado. Gracias por pasarte por': {
-    es: 'Tu compra de prueba se ha confirmado. Gracias por pasarte por',
-    en: 'Your test purchase has been confirmed. Thanks for stopping by',
+  'Tu pago se ha confirmado. Gracias por pasarte por': {
+    es: 'Tu pago se ha confirmado. Gracias por pasarte por',
+    en: 'Your payment has been confirmed. Thank you for stopping by',
   },
   'Volver a la cafetería': { es: 'Volver a la cafetería', en: 'Back to the cafe' },
-  'Este recibo corresponde a una compra en modo de prueba.': {
-    es: 'Este recibo corresponde a una compra en modo de prueba.',
-    en: 'This receipt corresponds to a test mode purchase.',
+  'Gracias por tu pedido en Cafés de Carla.': {
+    es: 'Gracias por tu pedido en Cafés de Carla.',
+    en: 'Thank you for your order at Cafés de Carla.',
   },
   'unidad': { es: 'unidad', en: 'item' },
   'unidades': { es: 'unidades', en: 'items' },

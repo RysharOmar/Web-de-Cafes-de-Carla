@@ -81,7 +81,7 @@ function ProductCard({ item, onAdd, count }: { item: MenuItem; onAdd: (size: str
         <div className="relative w-full aspect-square overflow-hidden rounded-xl bg-white dark:bg-stone-800 shadow-sm transition-shadow duration-500 group-hover:shadow-md">
           <img
             src={imageSrc}
-            alt={usingFallback ? `Imagen de muestra de ${item.name}` : item.name}
+            alt={item.name}
             loading="lazy"
             decoding="async"
             width="600"
@@ -90,7 +90,6 @@ function ProductCard({ item, onAdd, count }: { item: MenuItem; onAdd: (size: str
             onError={() => setImageFailed(true)}
             data-testid={`img-product-${item.id}`}
           />
-          {usingFallback && <span className="product-photo-label">IMAGEN DE MUESTRA</span>}
         </div>
       </div>
       <div className="product-card-content">
@@ -961,7 +960,7 @@ function Home() {
     <div className="site-shell grain min-h-[100dvh]">
       <div className="launch-ribbon" data-testid="preview-status">
         <span className="ribbon-dot" aria-hidden="true" />
-        Vista previa de pre-lanzamiento · datos por confirmar
+        {lang === 'en' ? '☕ Specialty coffee and artisan pastries in Las Palmas' : '☕ Café de especialidad y repostería artesanal en Las Palmas'}
       </div>
       <header className="site-header">
         <div className="header-inner section-wrap">
@@ -1016,10 +1015,9 @@ function Home() {
           </div>
           <div className="hero-visual reveal reveal-delay">
             <div className="hero-photo photo-frame">
-              <img src="/sample-coffee.jpg" alt={t('Imagen de muestra, no fotografía del local: café servido en cerámica bajo luz natural')} width="1200" height="900" fetchPriority="high" data-testid="img-sample-hero" />
+              <img src="/sample-coffee.jpg" alt={t('Café servido en Cafés de Carla')} width="1200" height="900" fetchPriority="high" data-testid="img-sample-hero" />
               <div className="photo-stamp" aria-hidden="true"><span>un momento</span><strong>{t('un momento para ti')}</strong></div>
             </div>
-            <div className="image-caption"><span className="caption-mark" /> {t('IMAGEN DE MUESTRA')} · {lang === 'en' ? 'WILL BE REPLACED BY REAL PHOTOGRAPHY' : 'SE SUSTITUIRÁ POR FOTOGRAFÍA REAL'}</div>
             <div className="hero-side-note serif">{lang === 'en' ? <>Taking<br />your time<br />also tastes good.</> : <>Tomarse<br />el tiempo<br />también sabe.</>}</div>
           </div>
           <div className="hero-seal" aria-hidden="true"><span>{t('Huele · Saborea · Disfruta')}</span><b>CD</b></div>
@@ -1048,7 +1046,7 @@ function Home() {
           <div className="section-kicker"><span className="eyebrow">{t('02 / PARA DISFRUTAR')}</span><span className="kicker-line" /></div>
           <div className="menu-heading">
             <div><h2 id="menu-title" className="serif" data-testid="heading-menu">{lang === 'en' ? <>Something delicious,<br /><em>in good company.</em></> : <>Algo rico,<br /><em>en buena compañía.</em></>}</h2></div>
-            <p data-testid="text-menu-introduction">{t('Nuestra carta se actualiza desde la base de datos: productos, precios, tamaños y disponibilidad en tiempo real.')}</p>
+            <p data-testid="text-menu-introduction">{t('Explora nuestra selección de cafés, repostería artesanal y bocadillos preparados al momento. Encuentra tu favorito, elige el tamaño y nosotros nos encargamos del resto.')}</p>
           </div>
 
           {menuLoading ? (
@@ -1128,7 +1126,7 @@ function Home() {
               )}
             </>
           )}
-          <p className="menu-disclaimer" data-testid="text-menu-preview-disclosure">Precios y disponibilidad actualizados desde la base de datos. Las fotos son ilustrativas y pueden sustituirse por imágenes reales de los productos.</p>
+          <p className="menu-disclaimer" data-testid="text-menu-preview-disclosure">{lang === 'en' ? 'All our products are made to order with fresh ingredients. Prices include VAT.' : 'Todos nuestros productos se elaboran al momento con ingredientes frescos. Precios con IVA incluido.'}</p>
         </section>
 
         {/* Pausa */}
@@ -1217,7 +1215,7 @@ function Home() {
           <LegalLinks />
           <a className="back-top" href="#inicio" data-testid="link-back-to-top">{t('Volver arriba')} <ArrowUpRight size={15} /></a>
         </div>
-        <div className="footer-bottom section-wrap"><span>© Cafés de Carla</span><span>PREVISUALIZACIÓN DE PRUEBA · NO PUBLICAR</span><span>{t('Hecho para disfrutar sin prisa.')}</span></div>
+        <div className="footer-bottom section-wrap"><span>© {new Date().getFullYear()} Cafés de Carla. {lang === 'en' ? 'All rights reserved.' : 'Todos los derechos reservados.'}</span><span>{t('Hecho para disfrutar sin prisa.')}</span></div>
       </footer>
 
       {/* Cart Drawer - only rendered when open */}
