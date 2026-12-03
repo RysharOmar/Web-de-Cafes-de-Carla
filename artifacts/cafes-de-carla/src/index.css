@@ -102,8 +102,6 @@
 .nav-link { position: relative; }
 .nav-link::after { content: ''; position: absolute; left: 0; bottom: -5px; width: 100%; height: 1px; background: currentColor; transform: scaleX(0); transform-origin: right; transition: transform .25s ease; }
 .nav-link:hover::after, .nav-link:focus-visible::after { transform: scaleX(1); transform-origin: left; }
-.launch-ribbon { min-height: 30px; background: #3e2819; color: #f5eddd; display: flex; align-items: center; justify-content: center; gap: 9px; font-size: 10px; letter-spacing: .12em; text-transform: uppercase; }
-.ribbon-dot { width: 6px; height: 6px; border-radius: 50%; background: #b1ca7b; }
 .site-header { position: relative; z-index: 55; background: #f5f0e5; border-bottom: 1px solid #e4dac8; }
 .header-inner { min-height: 96px; display: flex; justify-content: space-between; align-items: center; gap: 16px; padding-block: 8px; }
 .brand-link { display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; }
@@ -753,7 +751,6 @@
 /* â”€â”€â”€ Dark mode â”€â”€â”€ */
 .dark body,
 .dark .site-shell { background: #1A1614; color: #e6e2d3; }
-.dark .launch-ribbon { background: #120e0b; color: #d8ccb9; border-bottom: 1px solid #332920; }
 .dark .site-header { background: #201a17; border-bottom-color: #332920; }
 
 .dark .main-nav { color: #d8ccb9; }

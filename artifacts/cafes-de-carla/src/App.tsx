@@ -958,10 +958,6 @@ function Home() {
 
   return (
     <div className="site-shell grain min-h-[100dvh]">
-      <div className="launch-ribbon" data-testid="preview-status">
-        <span className="ribbon-dot" aria-hidden="true" />
-        {lang === 'en' ? '☕ Specialty coffee and artisan pastries in Las Palmas' : '☕ Café de especialidad y repostería artesanal en Las Palmas'}
-      </div>
       <header className="site-header">
         <div className="header-inner section-wrap">
           <a href="#inicio" className="brand-link focus-ring mr-2 md:mr-0 flex items-center" aria-label="Cafés de Carla, inicio" data-testid="link-brand-home">
