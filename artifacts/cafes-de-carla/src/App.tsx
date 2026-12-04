@@ -63,6 +63,11 @@ function ProductCard({ item, onAdd, count }: { item: MenuItem; onAdd: (size: str
   const { t, lang } = useLanguage();
   const [selectedSize, setSelectedSize] = useState(item.defaultSize);
   const [imageFailed, setImageFailed] = useState(false);
+  const cerealOptions = ['Kit Kat', 'Frost Loops', 'Cookies'] as const;
+  const milkOptions = ['Entera', 'Desnatada', 'Sin Lactosa', 'Avena', 'Soja', 'Almendra'] as const;
+  const isCereal = /cereal/i.test(item.category) || /cereal/i.test(item.name);
+  const [selectedCereal, setSelectedCereal] = useState<(typeof cerealOptions)[number]>('Kit Kat');
+  const [selectedMilk, setSelectedMilk] = useState<(typeof milkOptions)[number]>('Entera');
 
   const hasSizes = item.sizes.length > 1;
   const usingFallback = !item.imageUrl || imageFailed;
@@ -74,6 +79,8 @@ function ProductCard({ item, onAdd, count }: { item: MenuItem; onAdd: (size: str
       : rawImageSrc;
   const selectedSizeOption = item.sizes.find((size) => size.label === selectedSize) ?? item.sizes[0];
   const desktopWidthClass = count === 1 ? 'md:max-w-md md:w-full' : count === 2 ? 'md:max-w-sm md:w-full' : 'md:w-[300px]';
+  const cerealVariant = isCereal ? `${selectedCereal} · ${t('Leche')} ${t(selectedMilk)}` : (item.defaultVariant ?? null);
+  const canAdd = !item.agotado && (!isCereal || (selectedCereal && selectedMilk));
 
   return (
     <li className={`product-card group snap-center shrink-0 w-[80vw] sm:w-[45vw] ${desktopWidthClass} md:shrink${item.agotado ? ' is-sold-out' : ''}`} data-testid={`item-menu-${item.id}`}>
@@ -117,6 +124,45 @@ function ProductCard({ item, onAdd, count }: { item: MenuItem; onAdd: (size: str
           </div>
         )}
 
+        {isCereal && (
+          <>
+            <div className="variant-selector" data-testid={`cereal-selector-${item.id}`}>
+              <label>{t('Tipo de cereal:')}</label>
+              <div className="variant-options">
+                {cerealOptions.map((option) => (
+                  <button
+                    key={option}
+                    type="button"
+                    className={`variant-btn ${selectedCereal === option ? 'active' : ''}`}
+                    onClick={() => setSelectedCereal(option)}
+                    data-testid={`cereal-${item.id}-${option}`}
+                    disabled={item.agotado}
+                  >
+                    {t(option)}
+                  </button>
+                ))}
+              </div>
+            </div>
+            <div className="variant-selector" data-testid={`milk-selector-${item.id}`}>
+              <label>{t('Tipo de leche:')}</label>
+              <div className="variant-options">
+                {milkOptions.map((option) => (
+                  <button
+                    key={option}
+                    type="button"
+                    className={`variant-btn ${selectedMilk === option ? 'active' : ''}`}
+                    onClick={() => setSelectedMilk(option)}
+                    data-testid={`milk-${item.id}-${option}`}
+                    disabled={item.agotado}
+                  >
+                    {t(option)}
+                  </button>
+                ))}
+              </div>
+            </div>
+          </>
+        )}
+
         <div className="product-card-footer">
           <span className="product-card-price" data-testid={`price-menu-${item.id}`}>
             {formatPrice(selectedSizeOption?.priceCents ?? 0)}
@@ -125,9 +171,9 @@ function ProductCard({ item, onAdd, count }: { item: MenuItem; onAdd: (size: str
             className="add-to-cart focus-ring"
             type="button"
             aria-label={`Añadir ${item.name} al carrito`}
-            onClick={() => onAdd(selectedSize, item.defaultVariant ?? null)}
+            onClick={() => onAdd(selectedSize, cerealVariant)}
             data-testid={`button-add-menu-${item.id}`}
-            disabled={item.agotado}
+            disabled={!canAdd}
           >
             <Plus size={15} aria-hidden="true" />
             <span>{item.agotado ? t('Agotado') : t('Añadir')}</span>
@@ -494,7 +540,7 @@ function Home() {
       window.scrollTo(0, scrollY);
     };
   }, [mobileOpen]);
-  const cartKey = (itemId: string, sizeLabel: string) => `${itemId}|${sizeLabel}`;
+  const cartKey = (itemId: string, sizeLabel: string, variant: string | null = null) => `${itemId}|${sizeLabel}|${variant ?? ''}`;
 
   const changeCartQuantity = (itemId: string, sizeLabel: string, adjustment: number, variant: string | null = null) => {
     const categoryId = menuItemCategoryById.get(itemId);
@@ -503,7 +549,7 @@ function Home() {
     setCartOpen(true);
 
     setCart((current) => {
-      const key = cartKey(itemId, sizeLabel);
+      const key = cartKey(itemId, sizeLabel, variant);
       const next = { ...current };
       const existing = next[key];
       const quantity = existing ? existing.quantity + adjustment : adjustment;
@@ -522,21 +568,10 @@ function Home() {
     });
   };
 
-  const setVariantForItem = (itemId: string, sizeLabel: string, variant: string | null) => {
-    setCart((current) => {
-      const key = cartKey(itemId, sizeLabel);
-      const next = { ...current };
-      if (next[key]) {
-        next[key] = { ...next[key], variant };
-      }
-      return next;
-    });
-  };
-
-  const removeFromCart = (itemId: string, sizeLabel: string) => {
+  const removeFromCart = (itemId: string, sizeLabel: string, variant: string | null = null) => {
     setCart((current) => {
       const next = { ...current };
-      delete next[cartKey(itemId, sizeLabel)];
+      delete next[cartKey(itemId, sizeLabel, variant)];
       return next;
     });
   };
@@ -1282,23 +1317,23 @@ function Home() {
                     const item = menuItemsById.get(line.itemId);
                     const price = priceForLine(item, line.sizeLabel);
                     return (
-                      <li className="cart-line" key={`${line.itemId}|${line.sizeLabel}`} data-testid={`cart-item-${line.itemId}-${line.sizeLabel}`}>
+                      <li className="cart-line" key={`${line.itemId}|${line.sizeLabel}|${line.variant ?? ''}`} data-testid={`cart-item-${line.itemId}-${line.sizeLabel}`}>
                         <div className="cart-line-main">
                           <div>
-                            <h3 data-testid={`cart-name-${line.itemId}`}>{item?.name ?? line.itemId}</h3>
+                            <h3 data-testid={`cart-name-${line.itemId}`}>{item?.name ?? line.itemId}{line.variant ? ` (${line.variant})` : ''}</h3>
                             <span className={price === 0 ? 'cart-price-pending' : 'cart-line-price'} data-testid={`cart-price-${line.itemId}`}>
                               {price === 0 ? t('Precio por confirmar') : formatPrice(price * line.quantity)}
                             </span>
                           </div>
                           <div className="cart-quantity-controls" role="group" aria-label={`Cantidad de ${item?.name ?? line.itemId}`}>
-                            <button className="quantity-button focus-ring" type="button" aria-label={`Quitar una unidad de ${item?.name ?? line.itemId}`} onClick={() => changeCartQuantity(line.itemId, line.sizeLabel, -1)} data-testid={`button-remove-one-${line.itemId}`}><Minus size={14} /></button>
+                            <button className="quantity-button focus-ring" type="button" aria-label={`Quitar una unidad de ${item?.name ?? line.itemId}`} onClick={() => changeCartQuantity(line.itemId, line.sizeLabel, -1, line.variant ?? null)} data-testid={`button-remove-one-${line.itemId}`}><Minus size={14} /></button>
                             <span className="quantity-value" data-testid={`text-quantity-${line.itemId}`}>{line.quantity}</span>
-                            <button className="quantity-button focus-ring" type="button" aria-label={`Añadir una unidad de ${item?.name ?? line.itemId}`} onClick={() => changeCartQuantity(line.itemId, line.sizeLabel, 1)} data-testid={`button-add-one-${line.itemId}`}><Plus size={14} /></button>
+                            <button className="quantity-button focus-ring" type="button" aria-label={`Añadir una unidad de ${item?.name ?? line.itemId}`} onClick={() => changeCartQuantity(line.itemId, line.sizeLabel, 1, line.variant ?? null)} data-testid={`button-add-one-${line.itemId}`}><Plus size={14} /></button>
                           </div>
                         </div>
                         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginTop: '8px', gap: '8px' }}>
-                          <span style={{ fontSize: '11px', color: '#7c6f5e' }}>{displaySizeLabel(item?.category ?? '', line.sizeLabel, lang)}{line.variant ? ` · ${line.variant}` : ''}</span>
-                          <button style={{ background: 'none', border: 'none', color: '#948675', fontSize: '10px', cursor: 'pointer', textDecoration: 'underline' }} onClick={() => removeFromCart(line.itemId, line.sizeLabel)}>{t('Eliminar')}</button>
+                          <span style={{ fontSize: '11px', color: '#7c6f5e' }}>{displaySizeLabel(item?.category ?? '', line.sizeLabel, lang)}</span>
+                          <button style={{ background: 'none', border: 'none', color: '#948675', fontSize: '10px', cursor: 'pointer', textDecoration: 'underline' }} onClick={() => removeFromCart(line.itemId, line.sizeLabel, line.variant ?? null)}>{t('Eliminar')}</button>
                         </div>
                       </li>
                     );
