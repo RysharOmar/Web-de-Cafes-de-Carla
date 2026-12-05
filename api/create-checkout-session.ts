@@ -218,7 +218,7 @@ export default async function handler(req: any, res: any) {
 
     const session = await stripe.checkout.sessions.create(sessionParams);
 
-    console.log('[checkout] Sesión creada', { sessionId: session.id, tipo: isDelivery ? 'delivery' : 'mesa' });
+    console.log('[checkout] Sesión creada', { sessionId: session.id, tipo: isPickup ? 'pickup' : 'mesa' });
 
     res.status(200).json({ url: session.url, sessionId: session.id });
   } catch (err: any) {
