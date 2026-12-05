@@ -228,7 +228,8 @@ export default async function handler(req: any, res: any) {
     return;
   }
 
-  if (sessionType !== 'delivery') {
+  const isPickupOrder = sessionType === 'pickup' || sessionType === 'delivery';
+  if (!isPickupOrder) {
     console.log('[stripe-webhook] Evento ignorado: metadata sin tipo reconocido', {
       sessionId: session.id,
       metadata: session.metadata ?? null,
@@ -290,7 +291,7 @@ export default async function handler(req: any, res: any) {
       )
       VALUES (
         ${payload.stripe_session_id},
-        'delivery',
+        'pickup',
         NULL,
         ${payload.cliente_nombre},
         ${payload.cliente_email},

@@ -281,7 +281,7 @@ export default function Cocina() {
 
   const fetchDeliveryOrders = useCallback(async () => {
     try {
-      const response = await authFetch('/api/orders?tipo=delivery', { cache: 'no-store' });
+      const response = await authFetch('/api/orders?tipo=pickup', { cache: 'no-store' });
       if (!response.ok) {
         const detail = await response.text().catch(() => '');
         throw new Error(`HTTP ${response.status}${detail ? ` · ${detail.slice(0, 160)}` : ''}`);
@@ -290,8 +290,8 @@ export default function Cocina() {
       setDeliveryOrders(Array.isArray(data.orders) ? data.orders : []);
       setDeliveryError('');
     } catch (err) {
-      console.error('Error cargando pedidos a domicilio:', err);
-      setDeliveryError(`No se pudieron cargar los pedidos a domicilio. ${err instanceof Error ? err.message : ''}`);
+      console.error('Error cargando pedidos para recoger:', err);
+      setDeliveryError(`No se pudieron cargar los pedidos para recoger. ${err instanceof Error ? err.message : ''}`);
     } finally {
       setDeliveryLoading(false);
     }
@@ -375,17 +375,17 @@ export default function Cocina() {
       const response = await authFetch(`/api/orders/${id}`, {
         method: 'PATCH',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ tipo: 'delivery', estado }),
+        body: JSON.stringify({ tipo: 'pickup', estado }),
       });
       if (!response.ok) throw new Error(`HTTP ${response.status}`);
       await fetchDeliveryOrders();
     } catch (err) {
-      console.error('Error actualizando pedido a domicilio:', err);
-      showFeedback('No se pudo actualizar el pedido a domicilio.');
+      console.error('Error actualizando pedido para recoger:', err);
+      showFeedback('No se pudo actualizar el pedido para recoger.');
     }
   };
 
-  // Los pedidos a domicilio llegan de Stripe a Neon; se consultan cada 5 s.
+  // Los pedidos para recoger llegan de Stripe a Neon; se consultan cada 5 s.
   useEffect(() => {
     void fetchDeliveryOrders();
     const interval = window.setInterval(() => void fetchDeliveryOrders(), 5000);
@@ -731,7 +731,7 @@ export default function Cocina() {
             <strong>{cashTables}</strong> {cashTables === 1 ? (lang === 'en' ? 'cash payment' : 'cobro en efectivo') : (lang === 'en' ? 'cash payments' : 'cobros en efectivo')}
           </span>
           <span className={`cocina-summary-pill cocina-summary-pill--delivery${deliveryOrders.length > 0 ? ' is-visible' : ''}`}>
-            <strong>{deliveryOrders.length}</strong> {deliveryOrders.length === 1 ? (lang === 'en' ? 'delivery order' : 'pedido a domicilio') : (lang === 'en' ? 'delivery orders' : 'pedidos a domicilio')}
+            <strong>{deliveryOrders.length}</strong> {deliveryOrders.length === 1 ? (lang === 'en' ? 'pickup order' : 'pedido para recoger') : (lang === 'en' ? 'pickup orders' : 'pedidos para recoger')}
           </span>
         </div>
 
@@ -739,7 +739,7 @@ export default function Cocina() {
           <div className="cocina-delivery-head">
             <div>
               <span className="eyebrow">A DOMICILIO</span>
-              <h2 id="delivery-title" className="serif cocina-delivery-title">Pedidos a Domicilio</h2>
+              <h2 id="delivery-title" className="serif cocina-delivery-title">Pedidos para Recoger</h2>
             </div>
             <span className="cocina-delivery-count">
               <Bike size={15} aria-hidden="true" />
@@ -748,11 +748,11 @@ export default function Cocina() {
           </div>
 
           {deliveryLoading ? (
-            <p className="cocina-delivery-placeholder">Cargando pedidos a domicilio…</p>
+            <p className="cocina-delivery-placeholder">Cargando pedidos para recoger…</p>
           ) : deliveryError ? (
             <p className="cocina-delivery-placeholder cocina-delivery-placeholder--error">{deliveryError}</p>
           ) : deliveryOrders.length === 0 ? (
-            <p className="cocina-delivery-placeholder">No hay pedidos a domicilio pendientes.</p>
+            <p className="cocina-delivery-placeholder">No hay pedidos para recoger pendientes.</p>
           ) : (
             <div className="cocina-delivery-grid">
               {deliveryOrders.map((order) => (

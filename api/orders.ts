@@ -135,8 +135,9 @@ export default async function handler(req: any, res: any) {
     }
   }
 
-  // ---------- GET /api/orders?tipo=delivery (Neon) ----------
-  if (method === 'GET' && !orderId && url.searchParams.get('tipo') === 'delivery') {
+  // ---------- GET /api/orders?tipo=pickup (Neon, compat: delivery) ----------
+  const tipoParam = url.searchParams.get('tipo');
+  if (method === 'GET' && !orderId && (tipoParam === 'pickup' || tipoParam === 'delivery')) {
     try {
       const estadoParam = url.searchParams.get('estado');
       const rows = estadoParam && isDeliveryState(estadoParam)
@@ -144,22 +145,22 @@ export default async function handler(req: any, res: any) {
             SELECT id, tipo, cliente_nombre, cliente_email, cliente_telefono,
                    direccion_envio, total, items, estado, creado_en
             FROM orders
-            WHERE tipo = 'delivery' AND estado = ${estadoParam}
+            WHERE tipo IN ('pickup', 'delivery') AND estado = ${estadoParam}
             ORDER BY creado_en ASC
           `
         : await sql`
             SELECT id, tipo, cliente_nombre, cliente_email, cliente_telefono,
                    direccion_envio, total, items, estado, creado_en
             FROM orders
-            WHERE tipo = 'delivery' AND estado IN ('pendiente', 'preparando')
+            WHERE tipo IN ('pickup', 'delivery') AND estado IN ('pendiente', 'preparando')
             ORDER BY creado_en ASC
           `;
 
       const list = (rows as any[]).map(mapDeliveryRow);
       return res.status(200).json({ orders: list, count: list.length });
     } catch (err: any) {
-      process.stderr.write(`Error leyendo pedidos delivery: ${err?.message ?? err}\n`);
-      return res.status(500).json({ error: 'No se pudieron leer los pedidos a domicilio' });
+      process.stderr.write(`Error leyendo pedidos pickup/delivery: ${err?.message ?? err}\n`);
+      return res.status(500).json({ error: 'No se pudieron leer los pedidos para recoger' });
     }
   }
 
@@ -212,14 +213,16 @@ export default async function handler(req: any, res: any) {
     }
   }
 
-  // ---------- PATCH pedido a domicilio (Neon) ----------
+  // ---------- PATCH pedido para recoger (Neon, compat: delivery) ----------
   const body = req.body ?? {};
-  const wantsDelivery =
+  const wantsPickupOrder =
+    url.searchParams.get('tipo') === 'pickup' ||
     url.searchParams.get('tipo') === 'delivery' ||
+    body.tipo === 'pickup' ||
     body.tipo === 'delivery' ||
     (orderId !== null && /^\d+$/.test(orderId));
 
-  if (method === 'PATCH' && wantsDelivery) {
+  if (method === 'PATCH' && wantsPickupOrder) {
     const deliveryId = Number(orderId ?? body.id);
     const estado = body.estado ?? body.status;
 
@@ -234,18 +237,18 @@ export default async function handler(req: any, res: any) {
       const rows = await sql`
         UPDATE orders
         SET estado = ${estado}
-        WHERE id = ${deliveryId} AND tipo = 'delivery'
+        WHERE id = ${deliveryId} AND tipo IN ('pickup', 'delivery')
         RETURNING id, tipo, cliente_nombre, cliente_email, cliente_telefono,
                   direccion_envio, total, items, estado, creado_en
       `;
 
       if (!Array.isArray(rows) || rows.length === 0) {
-        return res.status(404).json({ error: 'Pedido a domicilio no encontrado' });
+        return res.status(404).json({ error: 'Pedido para recoger no encontrado' });
       }
 
       return res.status(200).json({ ok: true, order: mapDeliveryRow(rows[0]) });
     } catch (err: any) {
-      process.stderr.write(`Error actualizando pedido delivery: ${err?.message ?? err}\n`);
+      process.stderr.write(`Error actualizando pedido pickup/delivery: ${err?.message ?? err}\n`);
       return res.status(500).json({ error: 'No se pudo actualizar el pedido' });
     }
   }

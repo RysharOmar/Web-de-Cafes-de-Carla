@@ -20,8 +20,8 @@ type CartItem = {
 
 type CheckoutBody = {
   items?: CartItem[];
-  /** 'delivery' para pedidos de la carta; 'mesa' para pagos en el local. */
-  tipo?: 'delivery' | 'mesa';
+  /** 'pickup' (recoger) para pedidos de la carta; 'mesa' para pagos en el local. */
+  tipo?: 'pickup' | 'delivery' | 'mesa';
   /** Número de mesa cuando tipo === 'mesa'. */
   mesa?: string | number;
 };
@@ -111,7 +111,7 @@ export default async function handler(req: any, res: any) {
   try {
     const stripe = new Stripe(stripeSecret);
     const { items, tipo, mesa } = (req.body ?? {}) as CheckoutBody;
-    const isDelivery = tipo === 'delivery';
+    const isPickup = tipo === 'pickup' || tipo === 'delivery';
 
     if (!Array.isArray(items) || items.length === 0) {
       // Diagnóstico sin crear sesión de Stripe: solo se expone el prefijo enmascarado.
@@ -191,30 +191,29 @@ export default async function handler(req: any, res: any) {
       payment_method_types: ['card'],
       line_items,
       mode: 'payment',
-      // El pago en mesa NO debe acabar en /success (esa pantalla es solo de
-      // domicilio y mostraba un carrito ajeno). Vuelve siempre a su mesa.
-      success_url: isDelivery
+      // Pickup vuelve a /success para mostrar confirmación y limpiar carrito.
+      // Mesa también vuelve a /success con mesa para confirmar y limpiar carrito.
+      success_url: isPickup
         ? `${origin}/success?session_id={CHECKOUT_SESSION_ID}`
-        : `${origin}${mesaReturnPath}`,
-      cancel_url: isDelivery ? `${origin}/cancel` : `${origin}${mesaReturnPath}`,
-      metadata: isDelivery
-        ? { tipo: 'delivery' }
+        : `${origin}/success?session_id={CHECKOUT_SESSION_ID}&mesa=${encodeURIComponent(String(mesa ?? ''))}`,
+      cancel_url: isPickup ? `${origin}/cancel` : `${origin}${mesaReturnPath}`,
+      metadata: isPickup
+        ? { tipo: 'pickup' }
         : { tipo: 'mesa', mesa: String(mesa ?? '') },
     };
 
-    // Solo los pedidos a domicilio piden dirección y teléfono. Los pagos de
-    // mesa no deben obligar al cliente a rellenar datos de envío.
-    if (isDelivery) {
-      sessionParams.shipping_address_collection = { allowed_countries: ['ES'] };
+    // Para recoger (click & collect): no pedimos dirección de envío.
+    // Recogemos teléfono para contactar si hace falta.
+    if (isPickup) {
       sessionParams.phone_number_collection = { enabled: true };
     }
 
     console.log('[checkout] Creando sesión de Stripe', {
-      tipo: isDelivery ? 'delivery' : 'mesa',
+      tipo: isPickup ? 'pickup' : 'mesa',
       items: items.length,
       metadata: sessionParams.metadata,
-      recogeDireccion: isDelivery,
-      recogeTelefono: isDelivery,
+      recogeDireccion: false,
+      recogeTelefono: isPickup,
     });
 
     const session = await stripe.checkout.sessions.create(sessionParams);
