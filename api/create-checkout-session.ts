@@ -199,7 +199,7 @@ export default async function handler(req: any, res: any) {
       cancel_url: isPickup ? `${origin}/cancel` : `${origin}${mesaReturnPath}`,
       metadata: isPickup
         ? { tipo: 'pickup' }
-        : { tipo: 'mesa', mesa: String(mesa ?? '') },
+        : { tipo: 'mesa', mesa: String(mesa ?? ''), mesa_id: String(mesa ?? '') },
     };
 
     // Para recoger (click & collect): no pedimos dirección de envío.

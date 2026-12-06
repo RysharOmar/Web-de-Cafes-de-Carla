@@ -170,55 +170,88 @@ export default async function handler(req: any, res: any) {
         expand: ['data.price.product'],
       });
       const items = mapStripeLineItems(lineItems);
-      const mesa = session.metadata?.mesa ?? null;
+      const mesa = session.metadata?.mesa ?? session.metadata?.mesa_id ?? null;
       const total = session.amount_total != null ? session.amount_total / 100 : null;
 
-      console.log('[stripe-webhook] Confirmación de pago de mesa recibida', {
+      console.log('[stripe-webhook] Mesa detectada: iniciando procesamiento', {
+        eventId: event.id,
         sessionId: session.id,
+        paymentStatus: session.payment_status,
         mesa,
         total,
         itemsCount: items.length,
+        metadata: session.metadata ?? null,
       });
 
-      const inserted = await sql`
-        INSERT INTO orders (
-          stripe_session_id,
-          tipo,
-          mesa,
-          cliente_nombre,
-          cliente_email,
-          cliente_telefono,
-          direccion_envio,
-          total,
-          items,
-          estado
-        )
-        VALUES (
-          ${session.id},
-          'mesa',
-          ${mesa},
-          NULL,
-          NULL,
-          NULL,
-          NULL,
-          ${total},
-          ${JSON.stringify(items)}::jsonb,
-          'pagado'
-        )
-        ON CONFLICT (stripe_session_id) DO NOTHING
-        RETURNING id
+      console.log('[stripe-webhook] Mesa SQL UPDATE: intentando marcar pedido como pagado', {
+        sessionId: session.id,
+        mesa,
+      });
+      const updated = await sql`
+        UPDATE orders
+        SET estado = 'pagado'
+        WHERE stripe_session_id = ${session.id}
+        RETURNING id, tipo, mesa, estado
       `;
-
-      const insertedRows = Array.isArray(inserted) ? inserted : [];
-      console.log('[stripe-webhook] Pago de mesa guardado en Neon', {
-        orderId: insertedRows.length ? (insertedRows[0] as { id: number }).id : null,
-        duplicated: insertedRows.length === 0,
+      const updatedRows = Array.isArray(updated) ? updated : [];
+      console.log('[stripe-webhook] Mesa SQL UPDATE resultado', {
+        sessionId: session.id,
+        updatedRows: updatedRows.length,
+        row: updatedRows[0] ?? null,
       });
 
-      res.status(200).json({ received: true, tipo: 'mesa', mesa });
+      let insertedRows: any[] = [];
+      if (updatedRows.length === 0) {
+        console.log('[stripe-webhook] Mesa SQL INSERT fallback: no existía fila previa, insertando confirmación pagada', {
+          sessionId: session.id,
+          mesa,
+        });
+        const inserted = await sql`
+          INSERT INTO orders (
+            stripe_session_id,
+            tipo,
+            mesa,
+            cliente_nombre,
+            cliente_email,
+            cliente_telefono,
+            direccion_envio,
+            total,
+            items,
+            estado
+          )
+          VALUES (
+            ${session.id},
+            'mesa',
+            ${mesa},
+            NULL,
+            NULL,
+            NULL,
+            NULL,
+            ${total},
+            ${JSON.stringify(items)}::jsonb,
+            'pagado'
+          )
+          ON CONFLICT (stripe_session_id) DO NOTHING
+          RETURNING id, tipo, mesa, estado
+        `;
+        insertedRows = Array.isArray(inserted) ? inserted : [];
+        console.log('[stripe-webhook] Mesa SQL INSERT fallback resultado', {
+          sessionId: session.id,
+          insertedRows: insertedRows.length,
+          row: insertedRows[0] ?? null,
+        });
+      }
+
+      res.status(200).json({
+        received: true,
+        tipo: 'mesa',
+        mesa,
+        updated: updatedRows.length > 0,
+        inserted: insertedRows.length > 0,
+      });
     } catch (err: any) {
       const message = err?.message ? String(err.message) : String(err);
-      console.error('[stripe-webhook] Error guardando pago de mesa', {
+      console.error('[stripe-webhook] Error procesando pago de mesa', {
         message,
         sessionId: session.id,
         stack: err?.stack ?? null,
@@ -274,6 +307,12 @@ export default async function handler(req: any, res: any) {
       estado: 'pendiente',
     };
 
+    console.log('[stripe-webhook] Pickup detectado: insertando pedido en Neon', JSON.stringify({
+      sessionId: session.id,
+      tipo: sessionType,
+      total,
+      itemsCount: items.length,
+    }));
     console.log('[stripe-webhook] Datos que se van a insertar en orders', JSON.stringify(payload));
 
     const inserted = await sql`
